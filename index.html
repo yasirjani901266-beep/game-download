@@ -27,7 +27,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 0 20px; border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.15rem; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px; }
     .badge {
       background: rgba(245,176,65,0.14); color: var(--accent-2);
       border: 1px solid rgba(245,176,65,0.35); padding: 4px 10px;
@@ -46,6 +46,7 @@
       font-weight: 800; padding: 14px 18px; border-radius: 10px;
       font-size: 1.05rem; margin-top: 10px;
     }
+    .btn:hover { opacity: 0.92; }
     .logo-box {
       display: flex; justify-content: center; margin: 6px 0 14px;
     }
@@ -66,14 +67,14 @@
       width: 100%; border-radius: 12px; border: 1px solid var(--border);
       display: block;
     }
+    ol { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
     .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
     .feat {
       background: #0f131b; border: 1px solid var(--border);
       border-radius: 10px; padding: 12px; font-size: 0.92rem; color: var(--text);
     }
-    ol { margin: 0; padding-left: 20px; color: var(--muted); }
-    li { margin-bottom: 8px; }
     footer {
       text-align: center; color: var(--muted); font-size: 0.85rem;
       margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
@@ -129,7 +130,7 @@
     </section>
 
     <section class="card">
-      <h2>More Details &amp; Highlights</h2>
+      <h2>Key Highlights</h2>
       <div class="grid">
         <div class="feat">Quick match flow with responsive UI</div>
         <div class="feat">Optimized for mid-range &amp; budget phones</div>
