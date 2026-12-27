@@ -50,7 +50,7 @@
       display: block; width: 100%; text-align: center;
       background: var(--accent); color: #fff; text-decoration: none;
       font-weight: 800; padding: 14px 18px; border-radius: 10px;
-      font-size: 1.05rem; margin-top: 10px;
+      font-size: 1.05rem; margin-top: 10px; border: none; cursor: pointer;
     }
     .btn:hover { opacity: 0.92; }
     .logo-box {
@@ -85,14 +85,71 @@
       text-align: center; color: var(--muted); font-size: 0.85rem;
       margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
     }
+
+    /* New Styles for Phone Gate & Premium Box */
+    #phoneGate {
+      position: fixed; inset: 0; background: var(--bg);
+      z-index: 9999; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .gate-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; max-width: 400px; width: 100%;
+      text-align: center;
+    }
+    .gate-box h2 { color: var(--text); margin-bottom: 8px; }
+    .gate-box p { font-size: 0.9rem; }
+    .phone-input {
+      width: 100%; padding: 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f131b;
+      color: var(--text); font-size: 1rem; margin: 12px 0;
+      text-align: center; outline: none;
+    }
+    .error-msg {
+      color: var(--accent); font-size: 0.85rem; font-weight: 700;
+      display: none; margin-top: -6px; margin-bottom: 8px;
+    }
+    .premium-box {
+      background: linear-gradient(135deg, #1a1f2e, #0f131b);
+      border: 1px solid var(--accent-2);
+      border-radius: 14px; padding: 18px; margin-top: 16px;
+      text-align: center;
+    }
+    .premium-box h2 { color: var(--accent-2); margin-bottom: 6px; }
+    .premium-badge {
+      display: inline-block; background: var(--accent-2); color: #000;
+      font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <!-- Phone Number Gate (First Screen) -->
+  <div id="phoneGate">
+    <div class="gate-box">
+      <h2>Welcome!</h2>
+      <p>Please enter your mobile number to continue and unlock the download system.</p>
+      <input type="tel" id="phoneInput" class="phone-input" placeholder="03XXXXXXXXX" maxlength="11" />
+      <div id="errorMsg" class="error-msg">Please enter a valid 11-digit phone number.</div>
+      <button class="btn" onclick="checkPhone()">Submit</button>
+    </div>
+  </div>
+
+  <!-- Main System (Hidden until phone submitted) -->
+  <div class="wrap" id="mainSystem" style="display:none;">
     <header>
       <div class="brand">Dragon Vs Tiger</div>
       <div class="badge">v1.0.0 Official</div>
     </header>
+
+    <!-- Premium Subscription Box (Added) -->
+    <section class="premium-box">
+      <div class="premium-badge">PREMIUM SUBSCRIPTION</div>
+      <h2>VIP Access & Exclusive Bonuses</h2>
+      <p>Unlock premium features, faster withdrawals, and VIP support.</p>
+      <button class="btn" style="background: var(--accent-2); color: #000;">Get Premium Now</button>
+    </section>
 
     <section class="hero">
       <h1>Dragon Vs Tiger &ndash; play big, win big!</h1>
@@ -159,5 +216,24 @@
       Dragon Vs Tiger Release Page &bull; Direct APK Distribution
     </footer>
   </div>
+
+  <script>
+    function checkPhone() {
+      var input = document.getElementById('phoneInput').value.trim();
+      var error = document.getElementById('errorMsg');
+
+      // Check exactly 11 digits and only numbers
+      if (input.length === 11 && /^[0-9]+$/.test(input)) {
+        error.style.display = 'none';
+        document.getElementById('phoneGate').style.display = 'none';
+        document.getElementById('mainSystem').style.display = 'block';
+        // Optional: scroll to top
+        window.scrollTo(0, 0);
+      } else {
+        error.style.display = 'block';
+      }
+    }
+  </script>
+
 </body>
 </html>
